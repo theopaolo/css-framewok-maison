@@ -1,0 +1,40 @@
+/* ============================================
+   Variables CSS générées automatiquement
+   Source: config/config.json
+   NE PAS modifier manuellement ce fichier
+   ============================================ */
+
+:root {
+
+  /* Color */
+  --color-primary: #2d3748;
+  --color-secondary: #e2e8f0;
+  --color-accent: #ff9948;
+  --color-dark: #1f2937;
+  --color-light: #f3f4f6;
+
+  /* Spacing */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  /* Radius */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 624.9375rem;
+
+  /* FontSize */
+  --fontSize-sm: 0.875rem;
+  --fontSize-base: 1rem;
+  --fontSize-xl: 1.375rem;
+  --fontSize-2xl: 2rem;
+  --fontSize-3xl: 2.5rem;
+  --fontSize-4xl: 3rem;
+}

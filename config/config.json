@@ -1,0 +1,83 @@
+{
+  "settings": {
+    "basePixel": 16
+  },
+  "tokens": {
+    "color": {
+      "primary": "#2d3748",
+      "secondary": "#e2e8f0",
+      "accent": "#ff9948",
+      "dark": "#1f2937",
+      "light": "#f3f4f6"
+    },
+    "spacing": {
+      "0": "0px",
+      "1": "4px",
+      "2": "8px",
+      "3": "12px",
+      "4": "16px",
+      "6": "24px",
+      "8": "32px",
+      "12": "48px",
+      "16": "64px"
+    },
+    "radius": {
+      "sm": "2px",
+      "md": "4px",
+      "lg": "8px",
+      "full": "9999px"
+    },
+    "fontSize": {
+      "sm": "14px",
+      "base": "16px",
+      "xl": "22px",
+      "2xl": "32px",
+      "3xl": "40px",
+      "4xl": "48px"
+    }
+  },
+  "utilities": [
+    {
+      "prefix": "m",
+      "property": "margin",
+      "fromToken": "spacing",
+      "values": ["0", "1", "2", "4"]
+    },
+    {
+      "prefix": "mt",
+      "property": "margin-top",
+      "fromToken": "spacing",
+      "values": ["1", "2", "4", "8"]
+    },
+    {
+      "prefix": "p",
+      "property": "padding",
+      "fromToken": "spacing",
+      "values": ["2", "4", "8"]
+    },
+    {
+      "prefix": "text",
+      "property": "color",
+      "fromToken": "color",
+      "values": ["primary", "dark", "secondary"]
+    },
+    {
+      "prefix": "bg",
+      "property": "background-color",
+      "fromToken": "color",
+      "values": ["light", "dark", "primary"]
+    },
+    {
+      "prefix": "rounded",
+      "property": "border-radius",
+      "fromToken": "radius",
+      "values": ["sm", "md", "lg", "full"]
+    },
+    {
+      "prefix": "font",
+      "property": "font-size",
+      "fromToken": "fontSize",
+      "values": ["sm", "base", "xl", "2xl"]
+    }
+  ]
+}

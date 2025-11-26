@@ -1,0 +1,14 @@
+/* Stack - Empilement vertical */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-space, var(--spacing-4));
+}
+
+.stack[data-space="sm"] {
+  --stack-space: var(--spacing-2);
+}
+
+.stack[data-space="lg"] {
+  --stack-space: var(--spacing-8);
+}

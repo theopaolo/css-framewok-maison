@@ -1,0 +1,22 @@
+{
+  // CSS Language Service (validation native)
+  "css.customData": [".vscode/css-custom-data.json"],
+  "css.validate": true,
+  "css.lint.unknownProperties": "warning",
+  "css.completion.triggerPropertyValueCompletion": true,
+  "css.completion.completePropertyWithSemicolon": true,
+
+  // Stylelint
+  "stylelint.enable": true,
+  "stylelint.validate": ["css"],
+
+  // Suggestions
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+
+  // Actions au save
+  "editor.codeActionsOnSave": {
+    "source.fixAll.stylelint": "explicit"
+  }
+}

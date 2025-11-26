@@ -1,0 +1,125 @@
+{
+  "version": 1.1,
+  "properties": [
+    {
+      "name": "--color-primary",
+      "description": "color: #2d3748",
+      "syntax": "<string>"
+    },
+    {
+      "name": "--color-secondary",
+      "description": "color: #e2e8f0",
+      "syntax": "<string>"
+    },
+    {
+      "name": "--color-accent",
+      "description": "color: #ff9948",
+      "syntax": "<string>"
+    },
+    {
+      "name": "--color-dark",
+      "description": "color: #1f2937",
+      "syntax": "<string>"
+    },
+    {
+      "name": "--color-light",
+      "description": "color: #f3f4f6",
+      "syntax": "<string>"
+    },
+    {
+      "name": "--spacing-0",
+      "description": "spacing: 0",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-1",
+      "description": "spacing: 0.25rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-2",
+      "description": "spacing: 0.5rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-3",
+      "description": "spacing: 0.75rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-4",
+      "description": "spacing: 1rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-6",
+      "description": "spacing: 1.5rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-8",
+      "description": "spacing: 2rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-12",
+      "description": "spacing: 3rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--spacing-16",
+      "description": "spacing: 4rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--radius-sm",
+      "description": "radius: 0.125rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--radius-md",
+      "description": "radius: 0.25rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--radius-lg",
+      "description": "radius: 0.5rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--radius-full",
+      "description": "radius: 624.9375rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--fontSize-sm",
+      "description": "fontSize: 0.875rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--fontSize-base",
+      "description": "fontSize: 1rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--fontSize-xl",
+      "description": "fontSize: 1.375rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--fontSize-2xl",
+      "description": "fontSize: 2rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--fontSize-3xl",
+      "description": "fontSize: 2.5rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--fontSize-4xl",
+      "description": "fontSize: 3rem",
+      "syntax": "<length>"
+    }
+  ]
+}

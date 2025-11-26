@@ -1,0 +1,22 @@
+/* Flow - Espacement */
+.flow > * + * {
+  margin-top: var(--flow-space, var(--spacing-4));
+}
+
+.test {
+  padding: var(--spacing-3)
+}
+
+.flow[data-space="sm"] {
+  --flow-space: 0.5rem;
+}
+
+.flow[data-space="lg"] {
+  --flow-space: 2rem;
+}
+
+/* Plus d'espace avant les titres */
+.flow > * + h2,
+.flow > * + h3 {
+  margin-top: calc(var(--flow-space, 1rem) * 2);
+}

@@ -1,0 +1,27 @@
+@layer settings, reset, base, compositions, utilities, blocks;
+
+@layer settings {
+  @import url('./0-gen-settings/variables.css');
+}
+
+@layer reset {
+  @import url('./1-reset/reset.css');
+}
+
+@layer base {
+  @import url('./2-base/global.css');
+}
+
+@layer compositions {
+  @import url('./3-compositions/stack.css');
+  @import url('./3-compositions/cluster.css');
+}
+
+@layer utilities {
+  @import url('./0-gen-settings/utilities.css');
+  @import url('./4-utilities/custom.css'); /* utilities manuelles */
+}
+
+@layer blocks {
+  @import url('./5-blocks/button.css');
+}

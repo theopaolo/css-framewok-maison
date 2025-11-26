@@ -1,0 +1,45 @@
+/* ============================================
+   Classes utilitaires générées automatiquement
+   Source: config/config.json
+   NE PAS modifier manuellement ce fichier
+   ============================================ */
+
+/* margin */
+.m-0 { margin: var(--spacing-0); }
+.m-1 { margin: var(--spacing-1); }
+.m-2 { margin: var(--spacing-2); }
+.m-4 { margin: var(--spacing-4); }
+
+/* margin-top */
+.mt-1 { margin-top: var(--spacing-1); }
+.mt-2 { margin-top: var(--spacing-2); }
+.mt-4 { margin-top: var(--spacing-4); }
+.mt-8 { margin-top: var(--spacing-8); }
+
+/* padding */
+.p-2 { padding: var(--spacing-2); }
+.p-4 { padding: var(--spacing-4); }
+.p-8 { padding: var(--spacing-8); }
+
+/* color */
+.text-primary { color: var(--color-primary); }
+.text-dark { color: var(--color-dark); }
+.text-secondary { color: var(--color-secondary); }
+
+/* background-color */
+.bg-light { background-color: var(--color-light); }
+.bg-dark { background-color: var(--color-dark); }
+.bg-primary { background-color: var(--color-primary); }
+
+/* border-radius */
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* font-size */
+.font-sm { font-size: var(--fontSize-sm); }
+.font-base { font-size: var(--fontSize-base); }
+.font-xl { font-size: var(--fontSize-xl); }
+.font-2xl { font-size: var(--fontSize-2xl); }
+
