@@ -1,27 +1,12 @@
-@layer settings, reset, base, compositions, utilities, blocks;
-
-@layer settings {
-  @import url('./0-gen-settings/variables.css');
-}
-
-@layer reset {
-  @import url('./1-reset/reset.css');
-}
-
-@layer base {
-  @import url('./2-base/global.css');
-}
-
-@layer compositions {
-  @import url('./3-compositions/stack.css');
-  @import url('./3-compositions/cluster.css');
-}
-
-@layer utilities {
-  @import url('./0-gen-settings/utilities.css');
-  @import url('./4-utilities/custom.css'); /* utilities manuelles */
-}
-
-@layer blocks {
-  @import url('./5-blocks/button.css');
-}
+/* Import all partials - @import must be at the top, before any other rules */
+@import url('./0-gen-settings/variables.css') layer(settings);
+@import url('./1-reset/reset.css') layer(reset);
+@import url('./2-base/global.css') layer(base);
+@import url('./3-compositions/stack.css') layer(compositions);
+@import url('./3-compositions/cluster.css') layer(compositions);
+@import url('./3-compositions/flow.css') layer(compositions);
+@import url('./0-gen-settings/utilities.css') layer(utilities);
+@import url('./0-gen-settings/responsive.css') layer(utilities);
+@import url('./4-utilities/custom.css') layer(utilities);
+@import url('./5-blocks/nav.css') layer(blocks);
+@import url('./5-blocks/pricing-card.css') layer(blocks);

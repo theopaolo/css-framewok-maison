@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Guide — CSS Framework Maison</title>
+  <link rel="stylesheet" href="./src/main.css">
+  <style>
+    /* Only styles that don't exist in our framework */
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Token preview specific */
+    .sg-color-preview {
+      height: 80px;
+    }
+
+    .sg-spacing-bar {
+      height: 24px;
+    }
+
+    .sg-token-box {
+      width: 80px;
+      height: 80px;
+    }
+
+    .sg-shadow-box {
+      width: 100px;
+      height: 100px;
+    }
+
+    /* Monospace for code display */
+    .mono {
+      font-family: monospace;
+    }
+
+    /* Borders for visual separation */
+    .border-b {
+      border-bottom: 1px solid var(--color-secondary);
+    }
+
+    .border-t {
+      border-top: 1px solid var(--color-secondary);
+    }
+  </style>
+</head>
+
+<body class="p-8 bg-light text-dark leading-normal">
+
+  <!-- Header -->
+  <header class="border-b p-4 mb-8">
+    <h1 class="font-3xl text-primary m-0">CSS Framework Maison</h1>
+    <p class="text-secondary mt-2">Guide des styles et tokens disponibles — CUBE CSS Methodology</p>
+  </header>
+
+  <!-- Stats -->
+  <div class="cluster mb-8" data-justify="between">
+    <div class="bg-light p-4 rounded-md text-center shadow-sm">
+      <div class="font-2xl text-accent">49</div>
+      <div class="font-sm text-dark">Variables</div>
+    </div>
+    <div class="bg-light p-4 rounded-md text-center shadow-sm">
+      <div class="font-2xl text-accent">153</div>
+      <div class="font-sm text-dark">Utilities</div>
+    </div>
+    <div class="bg-light p-4 rounded-md text-center shadow-sm">
+      <div class="font-2xl text-accent">480</div>
+      <div class="font-sm text-dark">Responsives</div>
+    </div>
+    <div class="bg-light p-4 rounded-md text-center shadow-sm">
+      <div class="font-2xl text-accent">4</div>
+      <div class="font-sm text-dark">Breakpoints</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="bg-light p-4 rounded-md shadow-sm mb-8 z-50">
+    <div class="cluster gap-4">
+      <a href="#colors" class="text-primary font-sm">Couleurs</a>
+      <a href="#spacing" class="text-primary font-sm">Espacements</a>
+      <a href="#typography" class="text-primary font-sm">Typographie</a>
+      <a href="#shadows" class="text-primary font-sm">Ombres</a>
+      <a href="#utilities" class="text-primary font-sm">Utilities</a>
+      <a href="#responsive" class="text-primary font-sm">Responsive</a>
+      <a href="#compositions" class="text-primary font-sm">Compositions</a>
+    </div>
+  </nav>
+
+  <!-- COLORS -->
+  <section id="colors" class="mb-12 pb-8 border-b">
+    <h2 class="font-2xl text-primary mb-4">Couleurs</h2>
+    <p class="text-secondary mb-4">Palette de couleurs via CSS custom properties.</p>
+
+    <div class="cluster gap-4">
+      <div class="rounded-md shadow-sm" style="overflow: hidden;">
+        <div class="sg-color-preview bg-primary"></div>
+        <div class="p-3 bg-light">
+          <div class="font-sm">Primary</div>
+          <div class="mono font-sm text-secondary">--color-primary</div>
+        </div>
+      </div>
+      <div class="rounded-md shadow-sm" style="overflow: hidden;">
+        <div class="sg-color-preview bg-secondary"></div>
+        <div class="p-3 bg-light">
+          <div class="font-sm">Secondary</div>
+          <div class="mono font-sm text-secondary">--color-secondary</div>
+        </div>
+      </div>
+      <div class="rounded-md shadow-sm" style="overflow: hidden;">
+        <div class="sg-color-preview bg-accent"></div>
+        <div class="p-3 bg-light">
+          <div class="font-sm">Accent</div>
+          <div class="mono font-sm text-secondary">--color-accent</div>
+        </div>
+      </div>
+      <div class="rounded-md shadow-sm" style="overflow: hidden;">
+        <div class="sg-color-preview bg-dark"></div>
+        <div class="p-3 bg-light">
+          <div class="font-sm">Dark</div>
+          <div class="mono font-sm text-secondary">--color-dark</div>
+        </div>
+      </div>
+      <div class="rounded-md shadow-sm" style="overflow: hidden;">
+        <div class="sg-color-preview bg-light border-t"></div>
+        <div class="p-3 bg-light">
+          <div class="font-sm">Light</div>
+          <div class="mono font-sm text-secondary">--color-light</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACING -->
+  <section id="spacing" class="mb-12 pb-8 border-b">
+    <h2 class="font-2xl text-primary mb-4">Espacements</h2>
+    <p class="text-secondary mb-4">Échelle d'espacement cohérente en rem.</p>
+
+    <div class="stack gap-3">
+      <div class="d-flex items-center gap-4">
+        <span class="mono font-sm" style="min-width: 160px;">--spacing-1 (4px)</span>
+        <div class="sg-spacing-bar bg-accent rounded-sm" style="width: var(--spacing-1);"></div>
+      </div>
+      <div class="d-flex items-center gap-4">
+        <span class="mono font-sm" style="min-width: 160px;">--spacing-2 (8px)</span>
+        <div class="sg-spacing-bar bg-accent rounded-sm" style="width: var(--spacing-2);"></div>
+      </div>
+      <div class="d-flex items-center gap-4">
+        <span class="mono font-sm" style="min-width: 160px;">--spacing-4 (16px)</span>
+        <div class="sg-spacing-bar bg-accent rounded-sm" style="width: var(--spacing-4);"></div>
+      </div>
+      <div class="d-flex items-center gap-4">
+        <span class="mono font-sm" style="min-width: 160px;">--spacing-6 (24px)</span>
+        <div class="sg-spacing-bar bg-accent rounded-sm" style="width: var(--spacing-6);"></div>
+      </div>
+      <div class="d-flex items-center gap-4">
+        <span class="mono font-sm" style="min-width: 160px;">--spacing-8 (32px)</span>
+        <div class="sg-spacing-bar bg-accent rounded-sm" style="width: var(--spacing-8);"></div>
+      </div>
+      <div class="d-flex items-center gap-4">
+        <span class="mono font-sm" style="min-width: 160px;">--spacing-12 (48px)</span>
+        <div class="sg-spacing-bar bg-accent rounded-sm" style="width: var(--spacing-12);"></div>
+      </div>
+      <div class="d-flex items-center gap-4">
+        <span class="mono font-sm" style="min-width: 160px;">--spacing-16 (64px)</span>
+        <div class="sg-spacing-bar bg-accent rounded-sm" style="width: var(--spacing-16);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section id="typography" class="mb-12 pb-8 border-b">
+    <h2 class="font-2xl text-primary mb-4">Typographie</h2>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Font Size</h3>
+    <div class="stack gap-2">
+      <div class="d-flex items-baseline gap-4 py-2 border-b">
+        <span class="mono font-sm text-secondary" style="min-width: 180px;">.font-sm (14px)</span>
+        <span class="font-sm">Le renard brun rapide</span>
+      </div>
+      <div class="d-flex items-baseline gap-4 py-2 border-b">
+        <span class="mono font-sm text-secondary" style="min-width: 180px;">.font-base (16px)</span>
+        <span class="font-base">Le renard brun rapide</span>
+      </div>
+      <div class="d-flex items-baseline gap-4 py-2 border-b">
+        <span class="mono font-sm text-secondary" style="min-width: 180px;">.font-xl (22px)</span>
+        <span class="font-xl">Le renard brun rapide</span>
+      </div>
+      <div class="d-flex items-baseline gap-4 py-2 border-b">
+        <span class="mono font-sm text-secondary" style="min-width: 180px;">.font-2xl (32px)</span>
+        <span class="font-2xl">Le renard brun</span>
+      </div>
+      <div class="d-flex items-baseline gap-4 py-2">
+        <span class="mono font-sm text-secondary" style="min-width: 180px;">.font-3xl (40px)</span>
+        <span class="font-3xl">Renard</span>
+      </div>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Line Height</h3>
+    <div class="cluster gap-2">
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.leading-none</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.leading-tight</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.leading-normal</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.leading-relaxed</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.leading-loose</span>
+    </div>
+  </section>
+
+  <!-- SHADOWS -->
+  <section id="shadows" class="mb-12 pb-8 border-b">
+    <h2 class="font-2xl text-primary mb-4">Ombres</h2>
+    <p class="text-secondary mb-4">Niveaux d'ombre pour créer de la profondeur.</p>
+
+    <div class="cluster gap-6">
+      <div class="text-center">
+        <div class="sg-shadow-box bg-light rounded-md d-flex items-center justify-center shadow-sm">sm</div>
+        <div class="mono font-sm mt-2">.shadow-sm</div>
+      </div>
+      <div class="text-center">
+        <div class="sg-shadow-box bg-light rounded-md d-flex items-center justify-center shadow-md">md</div>
+        <div class="mono font-sm mt-2">.shadow-md</div>
+      </div>
+      <div class="text-center">
+        <div class="sg-shadow-box bg-light rounded-md d-flex items-center justify-center shadow-lg">lg</div>
+        <div class="mono font-sm mt-2">.shadow-lg</div>
+      </div>
+      <div class="text-center">
+        <div class="sg-shadow-box bg-light rounded-md d-flex items-center justify-center shadow-xl">xl</div>
+        <div class="mono font-sm mt-2">.shadow-xl</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UTILITIES -->
+  <section id="utilities" class="mb-12 pb-8 border-b">
+    <h2 class="font-2xl text-primary mb-4">Classes Utilitaires</h2>
+    <p class="text-secondary mb-4">153 classes générées depuis les tokens.</p>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Display</h3>
+    <div class="cluster gap-2">
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.d-flex</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.d-grid</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.d-block</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.d-inline</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.d-none</span>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Flexbox</h3>
+    <div class="cluster gap-2">
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.flex-row</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.flex-col</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.justify-start</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.justify-center</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.justify-between</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.items-start</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.items-center</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.items-stretch</span>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Gap</h3>
+    <div class="cluster gap-2">
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.gap-0</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.gap-1</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.gap-2</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.gap-4</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.gap-6</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.gap-8</span>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Spacing</h3>
+    <div class="cluster gap-2">
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.m-* .mt-* .mx-*</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.p-* .pt-* .px-*</span>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Sizing</h3>
+    <div class="cluster gap-2">
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.w-full</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.w-1/2</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.w-screen</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.h-full</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.h-screen</span>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Z-Index</h3>
+    <div class="cluster gap-2">
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.z-0</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.z-10</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.z-20</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.z-30</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.z-40</span>
+      <span class="mono font-sm p-2 bg-secondary rounded-sm">.z-50</span>
+    </div>
+  </section>
+
+  <!-- RESPONSIVE -->
+  <section id="responsive" class="mb-12 pb-8 border-b">
+    <h2 class="font-2xl text-primary mb-4">Responsive Utilities</h2>
+    <p class="text-secondary mb-4">480 classes avec préfixes de breakpoints.</p>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">Breakpoints</h3>
+    <div class="stack gap-2">
+      <div class="d-flex gap-4 p-3 bg-secondary rounded-sm">
+        <span class="mono font-sm" style="min-width: 80px;">sm:</span>
+        <span class="font-sm">640px+</span>
+        <span class="mono font-sm text-secondary">.sm:d-flex</span>
+      </div>
+      <div class="d-flex gap-4 p-3 bg-secondary rounded-sm">
+        <span class="mono font-sm" style="min-width: 80px;">md:</span>
+        <span class="font-sm">768px+</span>
+        <span class="mono font-sm text-secondary">.md:flex-row</span>
+      </div>
+      <div class="d-flex gap-4 p-3 bg-secondary rounded-sm">
+        <span class="mono font-sm" style="min-width: 80px;">lg:</span>
+        <span class="font-sm">1024px+</span>
+        <span class="mono font-sm text-secondary">.lg:w-1/2</span>
+      </div>
+      <div class="d-flex gap-4 p-3 bg-secondary rounded-sm">
+        <span class="mono font-sm" style="min-width: 80px;">xl:</span>
+        <span class="font-sm">1280px+</span>
+        <span class="mono font-sm text-secondary">.xl:gap-8</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPOSITIONS -->
+  <section id="compositions" class="mb-12 pb-8 border-b">
+    <h2 class="font-2xl text-primary mb-4">Compositions</h2>
+    <p class="text-secondary mb-4">Primitives de mise en page CUBE CSS.</p>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">.stack</h3>
+    <p class="text-secondary mb-4">Empilement vertical avec espacement uniforme.</p>
+    <div class="p-4 bg-secondary rounded-md mb-4">
+      <div class="stack" style="max-width: 300px;">
+        <div class="bg-accent text-light p-3 rounded-sm text-center font-sm">Item 1</div>
+        <div class="bg-accent text-light p-3 rounded-sm text-center font-sm">Item 2</div>
+        <div class="bg-accent text-light p-3 rounded-sm text-center font-sm">Item 3</div>
+      </div>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">.cluster</h3>
+    <p class="text-secondary mb-4">Groupement horizontal flexible avec wrap.</p>
+    <div class="p-4 bg-secondary rounded-md mb-4">
+      <div class="cluster">
+        <div class="bg-accent text-light p-3 rounded-sm text-center font-sm">Tag 1</div>
+        <div class="bg-accent text-light p-3 rounded-sm text-center font-sm">Tag 2</div>
+        <div class="bg-accent text-light p-3 rounded-sm text-center font-sm">Tag 3</div>
+        <div class="bg-accent text-light p-3 rounded-sm text-center font-sm">Tag 4</div>
+      </div>
+    </div>
+
+    <h3 class="font-xl text-dark mt-6 mb-3">.flow</h3>
+    <p class="text-secondary mb-4">Espacement vertical via margin-top.</p>
+    <div class="p-4 bg-secondary rounded-md">
+      <div class="flow" style="max-width: 400px;">
+        <p class="bg-accent text-light p-3 rounded-sm text-center font-sm">Paragraph 1</p>
+        <p class="bg-accent text-light p-3 rounded-sm text-center font-sm">Paragraph 2</p>
+        <h2 class="bg-primary text-light p-3 rounded-sm text-center font-sm">Heading (extra space)</h2>
+        <p class="bg-accent text-light p-3 rounded-sm text-center font-sm">Paragraph 3</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center p-8 text-secondary">
+    <p>CSS Framework Maison — CUBE CSS Methodology</p>
+  </footer>
+</body>
+
+</html>

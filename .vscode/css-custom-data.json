@@ -4,27 +4,27 @@
     {
       "name": "--color-primary",
       "description": "color: #2d3748",
-      "syntax": "<string>"
+      "syntax": "<color>"
     },
     {
       "name": "--color-secondary",
-      "description": "color: #e2e8f0",
-      "syntax": "<string>"
+      "description": "color: #99a4b3",
+      "syntax": "<color>"
     },
     {
       "name": "--color-accent",
       "description": "color: #ff9948",
-      "syntax": "<string>"
+      "syntax": "<color>"
     },
     {
       "name": "--color-dark",
       "description": "color: #1f2937",
-      "syntax": "<string>"
+      "syntax": "<color>"
     },
     {
       "name": "--color-light",
       "description": "color: #f3f4f6",
-      "syntax": "<string>"
+      "syntax": "<color>"
     },
     {
       "name": "--spacing-0",
@@ -119,6 +119,131 @@
     {
       "name": "--fontSize-4xl",
       "description": "fontSize: 3rem",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--lineHeight-none",
+      "description": "lineHeight: 1",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--lineHeight-tight",
+      "description": "lineHeight: 1.25",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--lineHeight-normal",
+      "description": "lineHeight: 1.5",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--lineHeight-relaxed",
+      "description": "lineHeight: 1.75",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--lineHeight-loose",
+      "description": "lineHeight: 2",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--shadow-sm",
+      "description": "shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "syntax": "<shadow>"
+    },
+    {
+      "name": "--shadow-md",
+      "description": "shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1)",
+      "syntax": "<shadow>"
+    },
+    {
+      "name": "--shadow-lg",
+      "description": "shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1)",
+      "syntax": "<shadow>"
+    },
+    {
+      "name": "--shadow-xl",
+      "description": "shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1)",
+      "syntax": "<shadow>"
+    },
+    {
+      "name": "--shadow-none",
+      "description": "shadow: none",
+      "syntax": "<shadow>"
+    },
+    {
+      "name": "--zIndex-0",
+      "description": "zIndex: 0",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--zIndex-10",
+      "description": "zIndex: 10",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--zIndex-20",
+      "description": "zIndex: 20",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--zIndex-30",
+      "description": "zIndex: 30",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--zIndex-40",
+      "description": "zIndex: 40",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--zIndex-50",
+      "description": "zIndex: 50",
+      "syntax": "<number>"
+    },
+    {
+      "name": "--size-0",
+      "description": "size: 0",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-full",
+      "description": "size: 100%",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-screen",
+      "description": "size: 100vh",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-auto",
+      "description": "size: auto",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-1/2",
+      "description": "size: 50%",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-1/3",
+      "description": "size: 33.333%",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-2/3",
+      "description": "size: 66.666%",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-1/4",
+      "description": "size: 25%",
+      "syntax": "<length>"
+    },
+    {
+      "name": "--size-3/4",
+      "description": "size: 75%",
       "syntax": "<length>"
     }
   ]

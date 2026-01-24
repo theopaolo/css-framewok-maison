@@ -29,18 +29,30 @@ const toRem = (value) => {
 };
 
 /**
+ * Sanitize class names (handles special characters like /)
+ * @param {string} name - Class name to sanitize
+ * @returns {string} - CSS-safe class name
+ */
+const sanitizeClassName = (name) => {
+  return name.replace(/\//g, '\\/');
+};
+
+/**
  * Détermine le type CSS d'une valeur pour VS Code
  * @param {string} category - Catégorie du token (colors, spacing, etc.)
  * @returns {string} - Type CSS (<color>, <length>, etc.)
  */
 const getCSSType = (category) => {
   const typeMap = {
-    colors: '<color>',
+    color: '<color>',
     spacing: '<length>',
     fontSize: '<length>',
     radius: '<length>',
     fontWeight: '<number>',
-    shadow: '<shadow>'
+    shadow: '<shadow>',
+    lineHeight: '<number>',
+    zIndex: '<number>',
+    size: '<length>'
   };
   return typeMap[category] || '<string>';
 };
@@ -93,7 +105,27 @@ let utilitiesContent = `/* ============================================
    ============================================ */\n\n`;
 
 let utilityCount = 0;
+let responsiveCount = 0;
 let warnings = [];
+
+// Get breakpoints from config
+const breakpoints = config.settings.breakpoints || {};
+
+/**
+ * Generate a single utility class
+ * @param {string} prefix - Class prefix
+ * @param {string} key - Value key
+ * @param {string} valueStr - CSS value
+ * @param {string} property - CSS property
+ * @param {string|null} breakpointPrefix - Optional breakpoint prefix (e.g., 'sm', 'md')
+ * @returns {string} - CSS rule
+ */
+const generateUtilityClass = (prefix, key, valueStr, property, breakpointPrefix = null) => {
+  const className = breakpointPrefix
+    ? `.${breakpointPrefix}\\:${prefix}-${sanitizeClassName(key)}`
+    : `.${prefix}-${sanitizeClassName(key)}`;
+  return `${className} { ${property}: ${valueStr}; }\n`;
+};
 
 config.utilities.forEach(util => {
   utilitiesContent += `/* ${util.property} */\n`;
@@ -102,20 +134,24 @@ config.utilities.forEach(util => {
     let valueStr;
 
     if (util.fromToken) {
-      // Vérifier que le token existe
+      // Check if token exists
       if (config.tokens[util.fromToken] && config.tokens[util.fromToken][key]) {
         valueStr = `var(--${util.fromToken}-${key})`;
       } else {
         const warning = `Token '${key}' introuvable dans '${util.fromToken}' pour .${util.prefix}-${key}`;
         warnings.push(warning);
-        return; // Skip cette utility
+        return; // Skip this utility
       }
+    } else if (util.valueMap && util.valueMap[key]) {
+      // Use mapped value
+      valueStr = util.valueMap[key];
     } else {
-      // Valeur littérale
+      // Literal value
       valueStr = key;
     }
 
-    utilitiesContent += `.${util.prefix}-${key} { ${util.property}: ${valueStr}; }\n`;
+    // Generate base utility
+    utilitiesContent += generateUtilityClass(util.prefix, key, valueStr, util.property);
     utilityCount++;
   });
 
@@ -129,6 +165,59 @@ fs.writeFileSync(
 );
 
 console.log(`${utilityCount} utilities générées → utilities.css`);
+
+// =============================================================================
+// GÉNÉRATION DES UTILITIES RESPONSIVES
+// =============================================================================
+
+if (Object.keys(breakpoints).length > 0) {
+  console.log('\nGénération des utilities responsives...');
+
+  let responsiveContent = `/* ============================================
+   Classes responsives générées automatiquement
+   Source: config/config.json
+   NE PAS modifier manuellement ce fichier
+   ============================================ */\n\n`;
+
+  for (const [bpName, bpValue] of Object.entries(breakpoints)) {
+    responsiveContent += `/* ${bpName}: (min-width: ${bpValue}) */\n`;
+    responsiveContent += `@media (min-width: ${bpValue}) {\n`;
+
+    config.utilities.forEach(util => {
+      if (!util.responsive) return;
+
+      util.values.forEach(key => {
+        let valueStr;
+
+        if (util.fromToken) {
+          if (config.tokens[util.fromToken] && config.tokens[util.fromToken][key]) {
+            valueStr = `var(--${util.fromToken}-${key})`;
+          } else {
+            return; // Skip - already warned
+          }
+        } else if (util.valueMap && util.valueMap[key]) {
+          valueStr = util.valueMap[key];
+        } else {
+          valueStr = key;
+        }
+
+        const className = `.${bpName}\\:${util.prefix}-${sanitizeClassName(key)}`;
+        responsiveContent += `  ${className} { ${util.property}: ${valueStr}; }\n`;
+        responsiveCount++;
+      });
+    });
+
+    responsiveContent += '}\n\n';
+  }
+
+  // Écrire responsive.css
+  fs.writeFileSync(
+    path.join(OUTPUT_DIR, 'responsive.css'),
+    responsiveContent
+  );
+
+  console.log(`${responsiveCount} utilities responsives générées → responsive.css`);
+}
 
 // Afficher les warnings
 if (warnings.length > 0) {
@@ -177,5 +266,6 @@ console.log('🎉 Build terminé avec succès !');
 console.log('='.repeat(50));
 console.log(`📦 Variables:   ${variableCount}`);
 console.log(`🔧 Utilities:   ${utilityCount}`);
+console.log(`📱 Responsives: ${responsiveCount}`);
 console.log(`💡 Définitions: ${cssDefinitions.properties.length}`);
 console.log('='.repeat(50) + '\n');
